@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Janet Guardiola, autora de Falsaria: cuentos con canciones de fondo.">
-<title>Janet Guardiola, Falsaria</title>
+<title>Janet Guardiola - Autora</title>
 <link rel="preload" href="fonts/SourceSerif4-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/SourceSerif4-var.woff2) format('woff2')}
@@ -57,7 +57,7 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .folio.r{justify-content:flex-end;padding:10px 30px 18px;margin:0}
 
 /* sections */
-.sec{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:56px 0;border-top:1.5px dotted var(--ink)}
+.sec{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:44px 0;border-top:0}
 .sec:first-of-type{margin-top:64px}
 .sec>h2{margin:0;font-weight:800;font-size:.98rem;text-transform:uppercase;letter-spacing:.02em}
 .sec>div{min-width:0}
@@ -159,6 +159,9 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .banner{background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.05),0 24px 50px -26px rgba(38,48,58,.35);padding:46px 44px 40px}
 .banner h1{margin-bottom:14px}
 .banner .lead{margin:0;max-width:48ch}
+.sec.nolabel{grid-template-columns:minmax(0,860px);justify-content:center;padding:36px 0}
+.sec.nolabel .buy{grid-template-columns:150px 1fr;gap:48px;align-items:center}
+.sec.nolabel .author{grid-template-columns:150px 1fr;gap:36px;align-items:center}
 .sec.flat{grid-template-columns:1fr;padding:44px 0 56px;border-top:0}
 .author{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start}
 .author img{width:150px;height:150px;object-fit:cover;object-position:50% 14%}
@@ -169,7 +172,7 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .rows .mono{color:var(--muted);flex:none}
 .mail{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px;text-decoration-color:var(--coral);overflow-wrap:anywhere}
 .soc{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 36px;border-top:1.5px dotted var(--ink);color:var(--muted)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 36px;color:var(--muted)}
 
 @media (max-width:860px){
   .pg{padding:30px 24px 26px}
@@ -181,6 +184,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   .sn b{font-size:1.1rem}
   .author{grid-template-columns:110px 1fr;gap:20px}
   .author img{width:110px;height:110px}
+  .sec.nolabel .buy{grid-template-columns:100px 1fr;gap:18px;align-items:start}
+  .sec.nolabel .author{grid-template-columns:110px 1fr;gap:20px;align-items:start}
   .art{grid-template-columns:1fr}
   .meta{flex-direction:row;flex-wrap:wrap;gap:6px 16px}
   .body p{font-size:1.04rem}
@@ -245,16 +250,14 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     </div>
   </header>
 
-  <section class="sec" id="adquiere">
-    <h2>Adquiere tu copia</h2>
+  <section class="sec nolabel" id="adquiere">
     <div class="buy">
       <div class="bookside"><img src="assets/falsaria-libros.webp" alt="Cubierta y contracubierta de Falsaria" width="1000" height="1056"></div>
       <div class="shopcol" id="shops"></div>
     </div>
   </section>
 
-  <section class="sec" id="autora">
-    <h2>La autora</h2>
+  <section class="sec nolabel" id="autora">
     <div class="author">
       <img src="assets/janet.webp" alt="Janet Guardiola sonriendo, con gafas de sol sobre la cabeza" width="800" height="800">
       <div>
