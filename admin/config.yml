@@ -49,3 +49,98 @@ collections:
               - {label: Note (e.g. Libro impreso), name: tipo, widget: string, required: false}
               - {label: Group, name: grupo, widget: select, default: "En papel y en digital", options: ["En papel y en digital", "En tu librería"]}
               - {label: Link, name: url, widget: string}
+      - name: textos
+        label: Page texts
+        file: content/textos.json
+        format: json
+        fields:
+          - label: Browser tab and search
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Tab title, name: titulo, widget: string}
+              - {label: Description (shown in Google), name: descripcion, widget: text}
+          - {label: Site name (top left), name: marca, widget: string}
+          - label: Menu
+            name: menu
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Falsaria, name: falsaria, widget: string}
+              - {label: The author, name: autora, widget: string}
+              - {label: Blog, name: blog, widget: string}
+              - {label: Press kit, name: presskit, widget: string}
+              - {label: Contact, name: contacto, widget: string}
+          - label: Home - top (hero)
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Small label (e.g. Una novela), name: etiqueta, widget: string}
+              - {label: Byline (e.g. de Janet Guardiola), name: autora, widget: string}
+              - {label: Title, name: titulo, widget: string}
+              - {label: "Text (use **bold** and *italics*)", name: texto, widget: text}
+              - {label: Button, name: boton, widget: string}
+              - {label: Image (leave empty to keep the current one), name: imagen, widget: image, required: false}
+              - {label: Image description, name: imagen_alt, widget: string, required: false}
+          - label: Home - where to buy (book cover)
+            name: compra
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Cover image (leave empty to keep the current one), name: portada, widget: image, required: false}
+              - {label: Cover description, name: portada_alt, widget: string, required: false}
+          - label: Home - about the author
+            name: autora
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Photo (leave empty to keep the current one), name: foto, widget: image, required: false}
+              - {label: Photo description, name: foto_alt, widget: string, required: false}
+              - {label: Text, name: texto, widget: markdown}
+              - {label: Link text, name: enlace, widget: string}
+              - {label: Press kit link, name: presskit_url, widget: string}
+          - label: Home - blog section
+            name: blog_inicio
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: titulo, widget: string}
+              - {label: Link under the cards, name: enlace, widget: string}
+          - label: Blog page header
+            name: blog_pagina
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Small label, name: etiqueta, widget: string}
+              - {label: Small text next to it, name: subetiqueta, widget: string}
+              - {label: Heading, name: titulo, widget: string}
+              - {label: "Text (use *italics*)", name: texto, widget: text}
+          - label: Post page (labels shared by all posts)
+            name: entrada
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Back link, name: volver, widget: string}
+              - {label: Author name, name: autor, widget: string}
+              - {label: 'Heading for the more-posts section', name: seguir, widget: string}
+              - {label: Book notice - title, name: aviso_titulo, widget: string}
+              - {label: Book notice - text, name: aviso_texto, widget: string}
+              - {label: Book notice - button, name: aviso_boton, widget: string}
+          - label: Contact
+            name: contacto
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: titulo, widget: string}
+              - {label: Email, name: email, widget: string}
+              - {label: Instagram link, name: instagram, widget: string}
+              - {label: Facebook link, name: facebook, widget: string}
+          - label: Footer
+            name: pie
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Left, name: izquierda, widget: string}
+              - {label: Right, name: derecha, widget: string}
