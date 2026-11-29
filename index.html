@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Janet Guardiola, autora de Falsaria: cuentos con canciones de fondo.">
+<meta name="description" content="Janet Guardiola, autora de Falsaria.">
 <title>Janet Guardiola, Falsaria</title>
 <link rel="preload" href="fonts/SourceSerif4-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -52,7 +52,9 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .folio{display:flex;justify-content:space-between;opacity:.75;margin-top:6px}
 .pg.r{padding:30px}
 .panel{position:relative;overflow:hidden;flex:none;width:100%;aspect-ratio:2/3;background:#cfcfcf;box-shadow:0 0 0 1px rgba(38,48,58,.08)}
-@media (min-width:641px){.pg.r .panel{width:42%;margin:0 auto}}
+.panel.books{aspect-ratio:1000/1056;background:none;box-shadow:none;overflow:visible;display:flex;align-items:center}
+.panel.books img{position:static;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(38,48,58,.3))}
+@media (min-width:641px){.pg.r .panel{width:72%;margin:0 auto}}
 .panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rh{text-align:center;margin:0 0 14px;letter-spacing:.2em}
 .folio.r{justify-content:flex-end;padding:10px 30px 18px;margin:0}
@@ -68,7 +70,7 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .quote.sm{font-size:1.5rem;max-width:20ch;margin-bottom:26px}
 .quote cite{display:block;margin-top:14px;font-family:var(--mono);font-style:normal;font-weight:500;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
 .buy{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:start}
-.bookside img{width:100%;filter:drop-shadow(0 14px 14px rgba(38,48,58,.3))}
+.bookside img{display:block;width:100%;height:auto;box-shadow:0 12px 22px -8px rgba(38,48,58,.5)}
 .gl{margin:34px 0 10px;color:var(--muted)}
 .shopcol>.gl:first-child{margin-top:0}
 .shops{list-style:none;margin:0;padding:0}
@@ -138,7 +140,7 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .who .mono{display:block;color:var(--muted);margin-top:3px}
 .pq{margin:1.8em 0;padding:1.1em 1.3em;background:var(--sun);font-style:italic;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.3}
 .endbuy{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;margin-top:2.6em;padding-top:1.6em;border-top:1.5px dotted var(--ink)}
-.endbuy img{width:100%;filter:drop-shadow(0 12px 12px rgba(38,48,58,.3))}
+.endbuy img{display:block;width:100%;height:auto;box-shadow:0 10px 20px -8px rgba(38,48,58,.5)}
 .endbuy p{margin:0 0 .4em;font-size:1.05rem}
 .endbuy .btn{margin-top:.8em}
 .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -253,14 +255,14 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
     </div>
     <div class="pg r">
       <p class="rh mono">Falsaria</p>
-      <div class="panel"><img src="assets/falsaria-portada.webp" alt="Portada de Falsaria, de Janet Guardiola: una pareja baila en un salón mientras un saxofonista toca" width="786" height="1186"></div>
+      <div class="panel books"><img src="assets/falsaria-libros.webp" alt="Cubierta y contracubierta de Falsaria, de Janet Guardiola" width="1000" height="1056"></div>
       <div class="folio r mono"><span>13</span></div>
     </div>
   </header>
 
   <section class="sec nolabel" id="adquiere">
     <div class="buy">
-      <div class="bookside"><img src="assets/falsaria-libros.webp" alt="Cubierta y contracubierta de Falsaria" width="1000" height="1056"></div>
+      <div class="bookside"><img src="assets/falsaria-portada.webp" alt="Portada de Falsaria, de Janet Guardiola: una pareja baila en un salón mientras un saxofonista toca" width="786" height="1186"></div>
       <div class="shopcol" id="shops"></div>
     </div>
   </section>
@@ -377,7 +379,7 @@ function renderPost(q){
   post.innerHTML='<header class="banner"><p class="head">Blog<small>'+fmt(q.date,1)+'</small></p><h1 class="h1s">'+E(q.title)+'</h1>'+(q.excerpt?'<p class="lead">'+E(q.excerpt)+'</p>':'')+'</header>'
   +'<figure class="pimg">'+media(q)+'</figure>'
   +'<section class="sec art2"><aside class="rail"><a class="lnk mono" href="#blog">Volver al blog</a><div class="who"><img src="assets/janet.webp" alt="" width="800" height="800"><div><b>Janet Guardiola</b><span class="mono">Lectura de '+mins+' min</span></div></div></aside>'
-  +'<article class="body">'+mediaHTML(q,'before')+MD(q.body)+mediaHTML(q,'after')+'<div class="endbuy"><img src="assets/falsaria-libros.webp" alt="Cubierta y contracubierta de Falsaria" width="1000" height="1056"><div><p class="mono">Falsaria</p><p>Cuentos con canciones de fondo.</p><a class="btn mono" href="#adquiere">Adquiere tu copia</a></div></div></article></section>'
+  +'<article class="body">'+mediaHTML(q,'before')+MD(q.body)+mediaHTML(q,'after')+'<div class="endbuy"><img src="assets/falsaria-portada.webp" alt="Portada de Falsaria" width="786" height="1186"><div><p class="mono">Falsaria</p><p>Cuentos con canciones de fondo.</p><a class="btn mono" href="#adquiere">Adquiere tu copia</a></div></div></article></section>'
   +(more.length?'<section class="sec car"><h2>Sigue leyendo</h2><div class="more">'+more.map(card).join('')+'</div></section>':'');
   document.title=q.title+' · Janet Guardiola';
 }
