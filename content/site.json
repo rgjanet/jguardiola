@@ -1,9 +1,40 @@
 {
- "tiendas": [
-  {"nombre": "Amazon", "tipo": "Libro impreso", "grupo": "En papel y en digital", "url": "https://www.amazon.com/dp/B09TYM5M4Q"},
-  {"nombre": "Kindle", "tipo": "Libro digital", "grupo": "En papel y en digital", "url": "https://www.amazon.com/dp/B09TWVK9T6"},
-  {"nombre": "Apple Books", "tipo": "Libro digital", "grupo": "En papel y en digital", "url": "https://books.apple.com/us/book/falsaria/id1614466713"},
-  {"nombre": "Librería Laberinto", "tipo": "Librería independiente", "grupo": "En tu librería", "url": "https://librerialaberintopr.com/products/falsaria-janet-guardiola"},
-  {"nombre": "Libros787", "tipo": "Librería independiente", "grupo": "En tu librería", "url": "https://libros787.com/products/falsaria"}
- ]
+  "tiendas": [
+    {
+      "nombre": "Amazon",
+      "tipo": "Libro impreso",
+      "grupo": "En papel y en digital",
+      "url": "https://www.amazon.com/dp/B09TYM5M4Q"
+    },
+    {
+      "nombre": "Kindle",
+      "tipo": "Libro digital",
+      "grupo": "En papel y en digital",
+      "url": "https://www.amazon.com/dp/B09TWVK9T6"
+    },
+    {
+      "nombre": "Apple Books",
+      "tipo": "Libro digital",
+      "grupo": "En papel y en digital",
+      "url": "https://books.apple.com/us/book/falsaria/id1614466713"
+    },
+    {
+      "nombre": "Librería Laberinto",
+      "tipo": "Librería independiente",
+      "grupo": "En tu librería",
+      "url": "https://librerialaberintopr.com/products/falsaria-janet-guardiola"
+    },
+    {
+      "nombre": "Libros787",
+      "tipo": "Librería independiente",
+      "grupo": "En tu librería",
+      "url": "https://libros787.com/products/falsaria"
+    },
+    {
+      "nombre": "El Cuartito Record Store",
+      "tipo": "",
+      "grupo": "En tu librería",
+      "url": "https://elcuartitorecords.com/products/janet-guardiola-falsaria?variant=47617617821886&_pos=1&_sid=7085f9f66&_ss=r"
+    }
+  ]
 }
