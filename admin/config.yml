@@ -77,7 +77,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - {label: Small label (e.g. Una novela), name: etiqueta, widget: string}
+              - {label: Small label (e.g. Un libro), name: etiqueta, widget: string}
               - {label: Byline (e.g. de Janet Guardiola), name: autora, widget: string}
               - {label: Title, name: titulo, widget: string}
               - {label: "Text (use **bold** and *italics*)", name: texto, widget: text}
@@ -89,6 +89,7 @@ collections:
             widget: object
             collapsed: true
             fields:
+              - {label: Heading, name: titulo, widget: string}
               - {label: Cover image (leave empty to keep the current one), name: portada, widget: image, required: false}
               - {label: Cover description, name: portada_alt, widget: string, required: false}
           - label: Home - about the author
