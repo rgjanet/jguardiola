@@ -1,0 +1,44 @@
+backend:
+  name: github
+  repo: rgjanet/jguardiola
+  branch: main
+site_url: https://rgjanet.github.io/jguardiola/
+media_folder: assets/uploads
+public_folder: assets/uploads
+collections:
+  - name: blog
+    label: Blog
+    label_singular: Post
+    folder: content/blog
+    create: true
+    format: json
+    extension: json
+    sortable_fields: [date, title]
+    summary: "{{title}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Date, name: date, widget: datetime}
+      - {label: Tag (optional, e.g. Audio), name: tag, widget: string, required: false}
+      - {label: Short summary (shows on the card and under the title), name: excerpt, widget: text}
+      - {label: Photo (wide image, ideally 16:9), name: image, widget: image, required: false}
+      - {label: Photo description, name: image_alt, widget: string, required: false}
+      - {label: Illustration (used when there is no photo), name: ilustracion, widget: select, default: vinilo, options: [{label: Vinyl record, value: vinilo}, {label: Notebook, value: libreta}, {label: Books, value: libros}]}
+      - {label: "Link to an outside page (leave empty to write the post here)", name: url_externa, widget: string, required: false}
+      - {label: Post, name: body, widget: markdown, required: false}
+  - name: ajustes
+    label: Site
+    files:
+      - name: tiendas
+        label: Where to buy
+        file: content/site.json
+        format: json
+        fields:
+          - label: Stores
+            name: tiendas
+            widget: list
+            summary: "{{fields.nombre}}"
+            fields:
+              - {label: Name, name: nombre, widget: string}
+              - {label: Note (e.g. Libro impreso), name: tipo, widget: string, required: false}
+              - {label: Group, name: grupo, widget: select, default: "En papel y en digital", options: ["En papel y en digital", "En tu librería"]}
+              - {label: Link, name: url, widget: string}
