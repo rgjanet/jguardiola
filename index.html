@@ -156,6 +156,12 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .body img{max-width:100%;height:auto;display:block;margin:1.6em 0}
 .body hr{border:0;border-top:1.5px dotted var(--ink);margin:2em 0}
 .body>p:first-child::first-letter{float:left;font-weight:700;font-size:4.6em;line-height:.8;padding:.06em .1em 0 0}
+.mm{margin:0 0 2em}
+.mm video,.mm audio{display:block;width:100%}
+.mm.vid{background:transparent}
+.mm.vid video,.mm iframe.fill{display:block;width:100%;aspect-ratio:16/9;height:auto;border:1.5px solid var(--ink);background:#000}
+.mm iframe.aud{display:block;width:100%;border:0;border-radius:12px}
+.mm figcaption{margin-top:.7em;color:var(--muted)}
 .empty{color:var(--muted)}
 .banner{background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.05),0 24px 50px -26px rgba(38,48,58,.35);padding:46px 44px 40px}
 .banner h1{margin-bottom:14px}
@@ -333,6 +339,31 @@ var link=function(q){return q.url_externa?'href="'+E(q.url_externa)+'" target="_
 var card=function(q){return'<a class="pc" '+link(q)+'><div class="ph">'+media(q)+'</div><div class="tx"><span class="mono pd">'+fmt(q.date)+(q.tag?'<i>· '+E(q.tag)+'</i>':'')+'</span><h3>'+E(q.title)+'</h3>'+(q.excerpt?'<p>'+E(q.excerpt)+'</p>':'')+'</div></a>'};
 var MD=function(t){return window.marked?marked.parse(t||''):'<p>'+E(t)+'</p>'};
 
+
+var HOSTS=/^(open\.spotify\.com|embed\.podcasts\.apple\.com|w\.soundcloud\.com|www\.youtube-nocookie\.com|player\.vimeo\.com|archive\.org)$/;
+function frame(src,h,cls){try{var u=new URL(src);if(u.protocol!=='https:'||!HOSTS.test(u.hostname))return'';}catch(e){return''}
+  return'<iframe class="'+cls+'" src="'+E(src)+'" height="'+(h||152)+'" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+function videoHTML(q){
+  var u=(q.video_url||'').trim(),f=q.video_file,h='',m;
+  if(f)h='<video controls preload="metadata" src="'+E(f)+'"></video>';
+  else if(u){
+    if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/))h=frame('https://www.youtube-nocookie.com/embed/'+m[1],0,'fill');
+    else if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))h=frame('https://player.vimeo.com/video/'+m[1],0,'fill');
+    else if(/\.(mp4|webm)(\?|$)/i.test(u))h='<video controls preload="metadata" src="'+E(u)+'"></video>';
+  }
+  return h?'<figure class="mm vid">'+h+(q.video_caption?'<figcaption class="mono">'+E(q.video_caption)+'</figcaption>':'')+'</figure>':'';
+}
+function audioHTML(q){
+  var f=q.audio_file,c=(q.audio_embed||'').trim(),h='',m,src='';
+  if(f)h='<audio controls preload="none" src="'+E(f)+'"></audio>';
+  else if(c){
+    if(m=c.match(/<iframe[^>]*\ssrc=["']([^"']+)["'][^>]*>/i)){src=m[1];var hh=c.match(/height=["']?(\d+)/i);h=frame(src,hh?hh[1]:152,'aud')}
+    else if(m=c.match(/^https:\/\/open\.spotify\.com\/(episode|show|track|album|playlist)\/([\w]+)/))h=frame('https://open.spotify.com/embed/'+m[1]+'/'+m[2],152,'aud');
+    else if(m=c.match(/^https:\/\/podcasts\.apple\.com\/(.+)/))h=frame('https://embed.podcasts.apple.com/'+m[1],175,'aud');
+  }
+  return h?'<figure class="mm">'+h+(q.audio_caption?'<figcaption class="mono">'+E(q.audio_caption)+'</figcaption>':'')+'</figure>':'';
+}
+function mediaHTML(q,pos){return((q.media_position||'before')===pos)?videoHTML(q)+audioHTML(q):''}
 function renderHome(){
   var tr=document.getElementById('track');
   tr.innerHTML=posts.length?posts.slice(0,8).map(card).join(''):'<p class="empty">Aún no hay entradas.</p>';
@@ -346,7 +377,7 @@ function renderPost(q){
   post.innerHTML='<header class="banner"><p class="head">Blog<small>'+fmt(q.date,1)+'</small></p><h1 class="h1s">'+E(q.title)+'</h1>'+(q.excerpt?'<p class="lead">'+E(q.excerpt)+'</p>':'')+'</header>'
   +'<figure class="pimg">'+media(q)+'</figure>'
   +'<section class="sec art2"><aside class="rail"><a class="lnk mono" href="#blog">Volver al blog</a><div class="who"><img src="assets/janet.webp" alt="" width="800" height="800"><div><b>Janet Guardiola</b><span class="mono">Lectura de '+mins+' min</span></div></div></aside>'
-  +'<article class="body">'+MD(q.body)+'<div class="endbuy"><img src="assets/falsaria-libros.webp" alt="Cubierta y contracubierta de Falsaria" width="1000" height="1056"><div><p class="mono">Falsaria</p><p>Cuentos con canciones de fondo.</p><a class="btn mono" href="#adquiere">Adquiere tu copia</a></div></div></article></section>'
+  +'<article class="body">'+mediaHTML(q,'before')+MD(q.body)+mediaHTML(q,'after')+'<div class="endbuy"><img src="assets/falsaria-libros.webp" alt="Cubierta y contracubierta de Falsaria" width="1000" height="1056"><div><p class="mono">Falsaria</p><p>Cuentos con canciones de fondo.</p><a class="btn mono" href="#adquiere">Adquiere tu copia</a></div></div></article></section>'
   +(more.length?'<section class="sec car"><h2>Sigue leyendo</h2><div class="more">'+more.map(card).join('')+'</div></section>':'');
   document.title=q.title+' · Janet Guardiola';
 }
