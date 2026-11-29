@@ -1,62 +1,63 @@
 {
-  "seo": {
-    "titulo": "Janet Guardiola, autora",
-    "descripcion": "Janet Guardiola, autora de Falsaria."
-  },
-  "marca": "Janet Guardiola",
-  "menu": {
-    "falsaria": "Falsaria",
-    "autora": "La autora",
-    "blog": "Blog",
-    "presskit": "Press Kit",
-    "contacto": "Escríbeme"
-  },
-  "hero": {
-    "etiqueta": "Una novela",
-    "autora": "de Janet Guardiola",
-    "titulo": "Falsaria",
-    "texto": "**Todo comienza con la clave.** Un cortejo clandestino, un cambio inesperado, una lápida vacía, un escenario iluminado, la falta de dinero, un rastro de sangre en el suelo, una fotografía a medias y los pasos aterradores de una figura elusiva.",
-    "boton": "Adquiere tu copia",
-    "imagen": "",
-    "imagen_alt": "Cubierta y contracubierta de Falsaria, de Janet Guardiola"
-  },
-  "compra": {
-    "portada": "",
-    "portada_alt": "Portada de Falsaria, de Janet Guardiola: una pareja baila en un salón mientras un saxofonista toca"
-  },
-  "autora": {
-    "foto": "",
-    "foto_alt": "Janet Guardiola sonriendo, con gafas de sol sobre la cabeza",
-    "texto": "Janet Guardiola es periodista, escritora y creadora de contenido digital. Tiene un bachillerato en producción de medios de la Universidad Interamericana de Puerto Rico, recinto de Bayamón, y una maestría en escritura creativa de la Universidad del Sagrado Corazón.",
-    "enlace": "Abrir el Press Kit",
-    "presskit_url": "https://drive.google.com/drive/folders/15Qn50JGEmUG4uzVKScql8to-sJ20CmZ4"
-  },
-  "blog_inicio": {
-    "titulo": "Blog",
-    "enlace": "Ver todas las entradas"
-  },
-  "blog_pagina": {
-    "etiqueta": "Notas",
-    "subetiqueta": "sobre la novela",
-    "titulo": "Blog",
-    "texto": "Entradas sobre cómo nació y cómo se escribió *Falsaria*."
-  },
-  "entrada": {
-    "volver": "Volver al blog",
-    "autor": "Janet Guardiola",
-    "seguir": "Sigue leyendo",
-    "aviso_titulo": "Falsaria",
-    "aviso_texto": "Cuentos con canciones de fondo.",
-    "aviso_boton": "Adquiere tu copia"
-  },
-  "contacto": {
-    "titulo": "Escríbeme",
-    "email": "hola@janetguardiola.com",
-    "instagram": "https://instagram.com/jguardiolaescribe",
-    "facebook": "https://facebook.com/jguardiolaescribe"
-  },
-  "pie": {
-    "izquierda": "© 2026 Janet Guardiola",
-    "derecha": "Autora de Falsaria"
-  }
+ "seo": {
+  "titulo": "Janet Guardiola, Falsaria",
+  "descripcion": "Janet Guardiola, autora de Falsaria: cuentos con canciones de fondo."
+ },
+ "marca": "Janet Guardiola",
+ "menu": {
+  "falsaria": "Falsaria",
+  "autora": "La autora",
+  "blog": "Blog",
+  "presskit": "Press Kit",
+  "contacto": "Escríbeme"
+ },
+ "hero": {
+  "etiqueta": "Un libro",
+  "autora": "de Janet Guardiola",
+  "titulo": "Falsaria",
+  "texto": "**Todo comienza con la clave.** Un cortejo clandestino, un cambio inesperado, una lápida vacía, un escenario iluminado, la falta de dinero, un rastro de sangre en el suelo, una fotografía a medias y los pasos aterradores de una figura elusiva.",
+  "boton": "Adquiere tu copia",
+  "imagen": "",
+  "imagen_alt": "Cubierta y contracubierta de Falsaria, de Janet Guardiola"
+ },
+ "compra": {
+  "titulo": "Adquiere tu copia",
+  "portada": "",
+  "portada_alt": "Portada de Falsaria, de Janet Guardiola: una pareja baila en un salón mientras un saxofonista toca"
+ },
+ "autora": {
+  "foto": "",
+  "foto_alt": "Janet Guardiola sonriendo, con gafas de sol sobre la cabeza",
+  "texto": "Janet Guardiola es periodista, escritora y creadora de contenido digital. Tiene un bachillerato en producción de medios de la Universidad Interamericana de Puerto Rico, recinto de Bayamón, y una maestría en escritura creativa de la Universidad del Sagrado Corazón.",
+  "enlace": "Abrir el Press Kit",
+  "presskit_url": "https://drive.google.com/drive/folders/15Qn50JGEmUG4uzVKScql8to-sJ20CmZ4"
+ },
+ "blog_inicio": {
+  "titulo": "Blog",
+  "enlace": "Ver todas las entradas"
+ },
+ "blog_pagina": {
+  "etiqueta": "Notas",
+  "subetiqueta": "sobre el libro",
+  "titulo": "Blog",
+  "texto": "Entradas sobre cómo nació y cómo se escribió *Falsaria*."
+ },
+ "entrada": {
+  "volver": "Volver al blog",
+  "autor": "Janet Guardiola",
+  "seguir": "Sigue leyendo",
+  "aviso_titulo": "Falsaria",
+  "aviso_texto": "Cuentos con canciones de fondo.",
+  "aviso_boton": "Adquiere tu copia"
+ },
+ "contacto": {
+  "titulo": "Escríbeme",
+  "email": "hola@janetguardiola.com",
+  "instagram": "https://instagram.com/jguardiolaescribe",
+  "facebook": "https://facebook.com/jguardiolaescribe"
+ },
+ "pie": {
+  "izquierda": "© 2026 Janet Guardiola",
+  "derecha": "Autora de Falsaria"
+ }
 }
