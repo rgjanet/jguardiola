@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Janet Guardiola, autora de Falsaria: cuentos con canciones de fondo.">
-<title>Janet Guardiola, autora</title>
+<title>Janet Guardiola, Falsaria</title>
 <link rel="preload" href="fonts/SourceSerif4-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/SourceSerif4-var.woff2) format('woff2')}
@@ -395,6 +395,36 @@ function audioHTML(q){
   return h?'<figure class="mm">'+h+(q.audio_caption?'<figcaption class="mono">'+E(q.audio_caption)+'</figcaption>':'')+'</figure>':'';
 }
 function mediaHTML(q,pos){return((q.media_position||'before')===pos)?videoHTML(q)+audioHTML(q):''}
+
+var TX={};
+function g(path,def){var v=path.split('.').reduce(function(o,k){return o==null?o:o[k]},TX);return(v==null||v==='')?def:v}
+var MDI=function(t){return window.marked?marked.parseInline(t||''):E(t)};
+function setText(sel,v){var e=document.querySelector(sel);if(e&&v!=null)e.textContent=v}
+function applyText(){
+  var q=function(x){return document.querySelector(x)};
+  document.title=g('seo.titulo','Janet Guardiola, Falsaria');
+  var md=q('meta[name="description"]');if(md)md.setAttribute('content',g('seo.descripcion',md.getAttribute('content')||''));
+  setText('.nav .name',g('marca','Janet Guardiola'));
+  var ml=document.querySelectorAll('#links a'),mk=['falsaria','autora','blog','presskit','contacto'],md2=['Falsaria','La autora','Blog','Press Kit','Escríbeme'];
+  mk.forEach(function(k,i){if(ml[i])ml[i].textContent=g('menu.'+k,md2[i])});
+  if(ml[3])ml[3].href=g('autora.presskit_url',ml[3].href);
+  var h=q('.hero .head');h.childNodes[0].nodeValue=g('hero.etiqueta','Una novela');h.querySelector('small').textContent=g('hero.autora','de Janet Guardiola');
+  setText('.hero h1',g('hero.titulo','Falsaria'));
+  q('.hero .lead').innerHTML=MDI(g('hero.texto',q('.hero .lead').textContent));
+  setText('.hero .btn',g('hero.boton','Adquiere tu copia'));
+  var hi=q('.hero .plate img');if(g('hero.imagen',''))hi.src=g('hero.imagen','');hi.alt=g('hero.imagen_alt',hi.alt);
+  var bi=q('.bookside img');if(g('compra.portada',''))bi.src=g('compra.portada','');bi.alt=g('compra.portada_alt',bi.alt);
+  var ai=q('.author img');if(g('autora.foto',''))ai.src=g('autora.foto','');ai.alt=g('autora.foto_alt',ai.alt);
+  var url=g('autora.presskit_url','');
+  q('.author > div').innerHTML=MD(g('autora.texto',''))+(url?'<p><a class="lnk mono" href="'+E(url)+'" target="_blank" rel="noopener">'+E(g('autora.enlace','Abrir el Press Kit'))+'</a></p>':'');
+  setText('#entradas h2',g('blog_inicio.titulo','Blog'));setText('#entradas .cbar .lnk',g('blog_inicio.enlace','Ver todas las entradas'));
+  var bh=q('#view-blog .head');bh.childNodes[0].nodeValue=g('blog_pagina.etiqueta','Notas');bh.querySelector('small').textContent=g('blog_pagina.subetiqueta','sobre la novela');
+  setText('#view-blog h1',g('blog_pagina.titulo','Blog'));q('#view-blog .lead').innerHTML=MDI(g('blog_pagina.texto',''));
+  setText('#contacto h2',g('contacto.titulo','Escríbeme'));
+  var em=g('contacto.email','hola@janetguardiola.com'),ma=q('#contacto .mail');ma.textContent=em;ma.href='mailto:'+em;
+  var so=document.querySelectorAll('#contacto .soc a');if(so[0])so[0].href=g('contacto.instagram',so[0].href);if(so[1])so[1].href=g('contacto.facebook',so[1].href);
+  var fs=document.querySelectorAll('footer span');if(fs[0])fs[0].textContent=g('pie.izquierda',fs[0].textContent);if(fs[1])fs[1].textContent=g('pie.derecha',fs[1].textContent);
+}
 function renderHome(){
   var tr=document.getElementById('track');
   tr.innerHTML=posts.length?posts.slice(0,8).map(card).join(''):'<p class="empty">Aún no hay entradas.</p>';
@@ -405,23 +435,24 @@ function renderHome(){
 function renderPost(q){
   var words=(q.body||'').split(/\s+/).filter(Boolean).length,mins=Math.max(1,Math.round(words/200));
   var more=posts.filter(function(x){return x.slug!==q.slug}).slice(0,2);
-  post.innerHTML='<header class="banner"><p class="head">Blog<small>'+fmt(q.date,1)+'</small></p><h1 class="h1s">'+E(q.title)+'</h1>'+(q.excerpt?'<p class="lead">'+E(q.excerpt)+'</p>':'')+'</header>'
+  post.innerHTML='<header class="banner"><p class="head">'+E(g('blog_pagina.titulo','Blog'))+'<small>'+fmt(q.date,1)+'</small></p><h1 class="h1s">'+E(q.title)+'</h1>'+(q.excerpt?'<p class="lead">'+E(q.excerpt)+'</p>':'')+'</header>'
   +'<figure class="pimg">'+media(q)+'</figure>'
-  +'<section class="sec art2"><aside class="rail"><a class="lnk mono" href="#blog">Volver al blog</a><div class="who"><img src="assets/janet.webp" alt="" width="800" height="800"><div><b>Janet Guardiola</b><span class="mono">Lectura de '+mins+' min</span></div></div></aside>'
-  +'<article class="body">'+mediaHTML(q,'before')+MD(q.body)+mediaHTML(q,'after')+'<div class="endbuy"><img src="assets/falsaria-portada.webp" alt="Portada de Falsaria" width="786" height="1186"><div><p class="mono">Falsaria</p><p>Cuentos con canciones de fondo.</p><a class="btn mono" href="#adquiere">Adquiere tu copia</a></div></div></article></section>'
-  +(more.length?'<section class="sec car"><h2>Sigue leyendo</h2><div class="more">'+more.map(card).join('')+'</div></section>':'');
-  document.title=q.title+' · Janet Guardiola';
+  +'<section class="sec art2"><aside class="rail"><a class="lnk mono" href="#blog">'+E(g('entrada.volver','Volver al blog'))+'</a><div class="who"><img src="assets/janet.webp" alt="" width="800" height="800"><div><b>'+E(g('entrada.autor','Janet Guardiola'))+'</b><span class="mono">Lectura de '+mins+' min</span></div></div></aside>'
+  +'<article class="body">'+mediaHTML(q,'before')+MD(q.body)+mediaHTML(q,'after')+'<div class="endbuy"><img src="'+E(g('compra.portada','assets/falsaria-portada.webp'))+'" alt="'+E(g('compra.portada_alt','Portada de Falsaria'))+'" width="786" height="1186"><div><p class="mono">'+E(g('entrada.aviso_titulo','Falsaria'))+'</p><p>'+E(g('entrada.aviso_texto','Cuentos con canciones de fondo.'))+'</p><a class="btn mono" href="#adquiere">'+E(g('entrada.aviso_boton','Adquiere tu copia'))+'</a></div></div></article></section>'
+  +(more.length?'<section class="sec car"><h2>'+E(g('entrada.seguir','Sigue leyendo'))+'</h2><div class="more">'+more.map(card).join('')+'</div></section>':'');
+  document.title=q.title+' · '+g('marca','Janet Guardiola');
 }
 function route(){
   var h=decodeURIComponent(location.hash.slice(1)),isBlog=h==='blog',m=h.match(/^entrada\/(.+)$/),q=null;
   if(m){q=posts.filter(function(x){return x.slug===m[1]&&!x.url_externa})[0];if(!q){location.replace('#blog');return}renderPost(q)}
-  else document.title='Janet Guardiola, Falsaria';
+  else document.title=g('seo.titulo','Janet Guardiola, Falsaria');
   home.hidden=isBlog||!!q;blog.hidden=!isBlog;post.hidden=!q;
   if(isBlog||q){window.scrollTo(0,0)}
   else if(h){setTimeout(function(){var t=document.getElementById(h);if(t)t.scrollIntoView()},0)}
 }
 function load(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
-Promise.all([load('content/generated/posts.json'),load('content/site.json')]).then(function(r){
+Promise.all([load('content/generated/posts.json'),load('content/site.json'),load('content/textos.json')]).then(function(r){
+  TX=r[2]||{};applyText();
   posts=(r[0]||[]).sort(function(a,b){return new Date(b.date)-new Date(a.date)});
   tiendas=(r[1]&&r[1].tiendas)||[];
   renderHome();route();
