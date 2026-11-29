@@ -186,7 +186,7 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .banner{background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.05),0 24px 50px -26px rgba(38,48,58,.35);padding:46px 44px 40px}
 .banner h1{margin-bottom:14px}
 .banner .lead{margin:0;max-width:48ch}
-.sec.nolabel{grid-template-columns:minmax(0,860px);justify-content:center;padding:36px 0}
+.sec.nolabel{grid-template-columns:minmax(0,860px);justify-content:center;padding:36px 0;gap:26px}
 .sec.nolabel .buy{grid-template-columns:150px 1fr;gap:48px;align-items:start}
 .sec.nolabel .bookside{padding-top:28px}
 .sec.nolabel .author{grid-template-columns:150px 1fr;gap:36px;align-items:center}
@@ -268,7 +268,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   <div id="view-home">
   <header class="hero" id="inicio">
     <div class="txt">
-      <p class="head">Una novela<small>de Janet Guardiola</small></p>
+      <p class="head">Un libro<small>de Janet Guardiola</small></p>
       <h1>Falsaria</h1>
       <p class="lead"><b>Todo comienza con la clave.</b> Un cortejo clandestino, un cambio inesperado, una lápida vacía, un escenario iluminado, la falta de dinero, un rastro de sangre en el suelo, una fotografía a medias y los pasos aterradores de una figura elusiva.</p>
       <div class="cta"><a class="btn mono" href="#adquiere">Adquiere tu copia</a></div>
@@ -277,6 +277,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
   </header>
 
   <section class="sec nolabel" id="adquiere">
+    <h2>Adquiere tu copia</h2>
     <div class="buy">
       <div class="bookside"><img src="assets/falsaria-portada.webp" alt="Portada de Falsaria, de Janet Guardiola: una pareja baila en un salón mientras un saxofonista toca" width="786" height="1186"></div>
       <div class="shopcol" id="shops"></div>
@@ -307,7 +308,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
   <div id="view-blog" hidden>
     <header class="banner">
-      <p class="head">Notas<small>sobre la novela</small></p>
+      <p class="head">Notas<small>sobre el libro</small></p>
       <h1>Blog</h1>
       <p class="lead">Entradas sobre cómo nació y cómo se escribió <em>Falsaria</em>.</p>
     </header>
@@ -408,17 +409,18 @@ function applyText(){
   var ml=document.querySelectorAll('#links a'),mk=['falsaria','autora','blog','presskit','contacto'],md2=['Falsaria','La autora','Blog','Press Kit','Escríbeme'];
   mk.forEach(function(k,i){if(ml[i])ml[i].textContent=g('menu.'+k,md2[i])});
   if(ml[3])ml[3].href=g('autora.presskit_url',ml[3].href);
-  var h=q('.hero .head');h.childNodes[0].nodeValue=g('hero.etiqueta','Una novela');h.querySelector('small').textContent=g('hero.autora','de Janet Guardiola');
+  var h=q('.hero .head');h.childNodes[0].nodeValue=g('hero.etiqueta','Un libro');h.querySelector('small').textContent=g('hero.autora','de Janet Guardiola');
   setText('.hero h1',g('hero.titulo','Falsaria'));
   q('.hero .lead').innerHTML=MDI(g('hero.texto',q('.hero .lead').textContent));
   setText('.hero .btn',g('hero.boton','Adquiere tu copia'));
   var hi=q('.hero .plate img');if(g('hero.imagen',''))hi.src=g('hero.imagen','');hi.alt=g('hero.imagen_alt',hi.alt);
+  setText('#adquiere h2',g('compra.titulo','Adquiere tu copia'));
   var bi=q('.bookside img');if(g('compra.portada',''))bi.src=g('compra.portada','');bi.alt=g('compra.portada_alt',bi.alt);
   var ai=q('.author img');if(g('autora.foto',''))ai.src=g('autora.foto','');ai.alt=g('autora.foto_alt',ai.alt);
   var url=g('autora.presskit_url','');
   q('.author > div').innerHTML=MD(g('autora.texto',''))+(url?'<p><a class="lnk mono" href="'+E(url)+'" target="_blank" rel="noopener">'+E(g('autora.enlace','Abrir el Press Kit'))+'</a></p>':'');
   setText('#entradas h2',g('blog_inicio.titulo','Blog'));setText('#entradas .cbar .lnk',g('blog_inicio.enlace','Ver todas las entradas'));
-  var bh=q('#view-blog .head');bh.childNodes[0].nodeValue=g('blog_pagina.etiqueta','Notas');bh.querySelector('small').textContent=g('blog_pagina.subetiqueta','sobre la novela');
+  var bh=q('#view-blog .head');bh.childNodes[0].nodeValue=g('blog_pagina.etiqueta','Notas');bh.querySelector('small').textContent=g('blog_pagina.subetiqueta','sobre el libro');
   setText('#view-blog h1',g('blog_pagina.titulo','Blog'));q('#view-blog .lead').innerHTML=MDI(g('blog_pagina.texto',''));
   setText('#contacto h2',g('contacto.titulo','Escríbeme'));
   var em=g('contacto.email','hola@janetguardiola.com'),ma=q('#contacto .mail');ma.textContent=em;ma.href='mailto:'+em;
