@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Janet Guardiola, autora de Falsaria: cuentos con canciones de fondo.">
-<title>Janet Guardiola - Autora</title>
+<title>Janet Guardiola, autora</title>
 <link rel="preload" href="fonts/SourceSerif4-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/SourceSerif4-var.woff2) format('woff2')}
@@ -52,6 +52,7 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .folio{display:flex;justify-content:space-between;opacity:.75;margin-top:6px}
 .pg.r{padding:30px}
 .panel{position:relative;overflow:hidden;flex:none;width:100%;aspect-ratio:2/3;background:#cfcfcf;box-shadow:0 0 0 1px rgba(38,48,58,.08)}
+@media (min-width:641px){.pg.r .panel{width:66%;margin:0 auto}}
 .panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rh{text-align:center;margin:0 0 14px;letter-spacing:.2em}
 .folio.r{justify-content:flex-end;padding:10px 30px 18px;margin:0}
@@ -160,7 +161,8 @@ h1{margin:0 0 18px;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-hei
 .banner h1{margin-bottom:14px}
 .banner .lead{margin:0;max-width:48ch}
 .sec.nolabel{grid-template-columns:minmax(0,860px);justify-content:center;padding:36px 0}
-.sec.nolabel .buy{grid-template-columns:150px 1fr;gap:48px;align-items:center}
+.sec.nolabel .buy{grid-template-columns:150px 1fr;gap:48px;align-items:start}
+.sec.nolabel .bookside{padding-top:28px}
 .sec.nolabel .author{grid-template-columns:150px 1fr;gap:36px;align-items:center}
 .sec.flat{grid-template-columns:1fr;padding:44px 0 56px;border-top:0}
 .author{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start}
@@ -335,9 +337,7 @@ function renderHome(){
   var tr=document.getElementById('track');
   tr.innerHTML=posts.length?posts.slice(0,8).map(card).join(''):'<p class="empty">Aún no hay entradas.</p>';
   document.getElementById('blog-list').innerHTML=posts.map(function(q){return'<a '+link(q)+'><span class="mono d">'+fmt(q.date)+'</span><b>'+E(q.title)+'</b><span class="go mono">Leer</span></a>'}).join('');
-  var groups=[],by={};
-  tiendas.forEach(function(x){if(!by[x.grupo]){by[x.grupo]=[];groups.push(x.grupo)}by[x.grupo].push(x)});
-  document.getElementById('shops').innerHTML=groups.map(function(g){return'<p class="gl mono">'+E(g)+'</p><ul class="shops">'+by[g].map(function(x){return'<li><a href="'+E(x.url)+'" target="_blank" rel="noopener"><span class="sn"><b>'+E(x.nombre)+'</b>'+(x.tipo?'<small>'+E(x.tipo)+'</small>':'')+'</span><span class="go mono">Comprar</span></a></li>'}).join('')+'</ul>'}).join('');
+  document.getElementById('shops').innerHTML=(tiendas.length&&tiendas[0].grupo?'<p class="gl mono">'+E(tiendas[0].grupo)+'</p>':'')+'<ul class="shops">'+tiendas.map(function(x){return'<li><a href="'+E(x.url)+'" target="_blank" rel="noopener"><span class="sn"><b>'+E(x.nombre)+'</b>'+(x.tipo?'<small>'+E(x.tipo)+'</small>':'')+'</span><span class="go mono">Comprar</span></a></li>'}).join('')+'</ul>';
   dispatchEvent(new Event('resize'));
 }
 function renderPost(q){
